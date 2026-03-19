@@ -1,22 +1,32 @@
 openapi: 3.1.0
 info:
-  # Do not change the title, if the title changes, the import paths will be broken
   title: Api
   version: 0.1.0
-  description: API specification
+  description: Ordra API specification
 servers:
   - url: /api
     description: Base API path
 tags:
   - name: health
     description: Health operations
+  - name: profiles
+    description: User profile operations
+  - name: documents
+    description: Document management
+  - name: contracts
+    description: Contract analysis
+  - name: health-checkups
+    description: Health checkup tracking
+  - name: alerts
+    description: Alerts and notifications
+  - name: ai
+    description: AI analysis operations
 paths:
   /healthz:
     get:
       operationId: healthCheck
       tags: [health]
       summary: Health check
-      description: Returns server health status
       responses:
         "200":
           description: Healthy
@@ -24,6 +34,426 @@ paths:
             application/json:
               schema:
                 $ref: "#/components/schemas/HealthStatus"
+
+  /profiles/{userId}:
+    get:
+      operationId: getProfile
+      tags: [profiles]
+      summary: Get user profile
+      parameters:
+        - name: userId
+          in: path
+          required: true
+          schema:
+            type: string
+      responses:
+        "200":
+          description: Profile
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/Profile"
+        "404":
+          description: Not found
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/Error"
+    put:
+      operationId: updateProfile
+      tags: [profiles]
+      summary: Update user profile
+      parameters:
+        - name: userId
+          in: path
+          required: true
+          schema:
+            type: string
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: "#/components/schemas/UpdateProfileBody"
+      responses:
+        "200":
+          description: Updated profile
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/Profile"
+
+  /profiles:
+    post:
+      operationId: createProfile
+      tags: [profiles]
+      summary: Create user profile
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: "#/components/schemas/CreateProfileBody"
+      responses:
+        "201":
+          description: Created profile
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/Profile"
+
+  /documents:
+    get:
+      operationId: listDocuments
+      tags: [documents]
+      summary: List all documents for user
+      parameters:
+        - name: userId
+          in: query
+          required: true
+          schema:
+            type: string
+      responses:
+        "200":
+          description: List of documents
+          content:
+            application/json:
+              schema:
+                type: array
+                items:
+                  $ref: "#/components/schemas/Document"
+    post:
+      operationId: createDocument
+      tags: [documents]
+      summary: Create document
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: "#/components/schemas/CreateDocumentBody"
+      responses:
+        "201":
+          description: Created document
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/Document"
+
+  /documents/{id}:
+    get:
+      operationId: getDocument
+      tags: [documents]
+      summary: Get document
+      parameters:
+        - name: id
+          in: path
+          required: true
+          schema:
+            type: string
+      responses:
+        "200":
+          description: Document
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/Document"
+    put:
+      operationId: updateDocument
+      tags: [documents]
+      summary: Update document
+      parameters:
+        - name: id
+          in: path
+          required: true
+          schema:
+            type: string
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: "#/components/schemas/UpdateDocumentBody"
+      responses:
+        "200":
+          description: Updated document
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/Document"
+    delete:
+      operationId: deleteDocument
+      tags: [documents]
+      summary: Delete document
+      parameters:
+        - name: id
+          in: path
+          required: true
+          schema:
+            type: string
+      responses:
+        "200":
+          description: Deleted
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/Success"
+
+  /contracts:
+    get:
+      operationId: listContracts
+      tags: [contracts]
+      summary: List all contracts for user
+      parameters:
+        - name: userId
+          in: query
+          required: true
+          schema:
+            type: string
+      responses:
+        "200":
+          description: List of contracts
+          content:
+            application/json:
+              schema:
+                type: array
+                items:
+                  $ref: "#/components/schemas/Contract"
+    post:
+      operationId: createContract
+      tags: [contracts]
+      summary: Create contract
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: "#/components/schemas/CreateContractBody"
+      responses:
+        "201":
+          description: Created contract
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/Contract"
+
+  /contracts/{id}:
+    get:
+      operationId: getContract
+      tags: [contracts]
+      summary: Get contract
+      parameters:
+        - name: id
+          in: path
+          required: true
+          schema:
+            type: string
+      responses:
+        "200":
+          description: Contract
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/Contract"
+    delete:
+      operationId: deleteContract
+      tags: [contracts]
+      summary: Delete contract
+      parameters:
+        - name: id
+          in: path
+          required: true
+          schema:
+            type: string
+      responses:
+        "200":
+          description: Deleted
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/Success"
+
+  /health-checkups:
+    get:
+      operationId: listHealthCheckups
+      tags: [health-checkups]
+      summary: List health checkups for user
+      parameters:
+        - name: userId
+          in: query
+          required: true
+          schema:
+            type: string
+      responses:
+        "200":
+          description: List of checkups
+          content:
+            application/json:
+              schema:
+                type: array
+                items:
+                  $ref: "#/components/schemas/HealthCheckup"
+    post:
+      operationId: createHealthCheckup
+      tags: [health-checkups]
+      summary: Create health checkup
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: "#/components/schemas/CreateHealthCheckupBody"
+      responses:
+        "201":
+          description: Created checkup
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/HealthCheckup"
+
+  /health-checkups/{id}:
+    put:
+      operationId: updateHealthCheckup
+      tags: [health-checkups]
+      summary: Update health checkup
+      parameters:
+        - name: id
+          in: path
+          required: true
+          schema:
+            type: string
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: "#/components/schemas/UpdateHealthCheckupBody"
+      responses:
+        "200":
+          description: Updated checkup
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/HealthCheckup"
+    delete:
+      operationId: deleteHealthCheckup
+      tags: [health-checkups]
+      summary: Delete health checkup
+      parameters:
+        - name: id
+          in: path
+          required: true
+          schema:
+            type: string
+      responses:
+        "200":
+          description: Deleted
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/Success"
+
+  /alerts:
+    get:
+      operationId: listAlerts
+      tags: [alerts]
+      summary: List alerts for user
+      parameters:
+        - name: userId
+          in: query
+          required: true
+          schema:
+            type: string
+      responses:
+        "200":
+          description: List of alerts
+          content:
+            application/json:
+              schema:
+                type: array
+                items:
+                  $ref: "#/components/schemas/Alert"
+
+  /alerts/{id}/read:
+    put:
+      operationId: markAlertRead
+      tags: [alerts]
+      summary: Mark alert as read
+      parameters:
+        - name: id
+          in: path
+          required: true
+          schema:
+            type: string
+      responses:
+        "200":
+          description: Updated alert
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/Alert"
+
+  /alerts/mark-all-read:
+    put:
+      operationId: markAllAlertsRead
+      tags: [alerts]
+      summary: Mark all alerts as read
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              properties:
+                userId:
+                  type: string
+              required: [userId]
+      responses:
+        "200":
+          description: Success
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/Success"
+
+  /ai/analyze-document:
+    post:
+      operationId: analyzeDocument
+      tags: [ai]
+      summary: Analyze a document with AI
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: "#/components/schemas/AnalyzeDocumentBody"
+      responses:
+        "200":
+          description: Analysis result
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/DocumentAnalysis"
+
+  /ai/analyze-contract:
+    post:
+      operationId: analyzeContract
+      tags: [ai]
+      summary: Analyze a contract with AI
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: "#/components/schemas/AnalyzeContractBody"
+      responses:
+        "200":
+          description: Analysis result
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/DocumentAnalysis"
+
 components:
   schemas:
     HealthStatus:
@@ -31,6 +461,331 @@ components:
       properties:
         status:
           type: string
-      required:
-        - status
+      required: [status]
 
+    Error:
+      type: object
+      properties:
+        error:
+          type: string
+      required: [error]
+
+    Success:
+      type: object
+      properties:
+        success:
+          type: boolean
+      required: [success]
+
+    Profile:
+      type: object
+      properties:
+        id:
+          type: string
+        fullName:
+          type: string
+          nullable: true
+        country:
+          type: string
+          nullable: true
+        lifeSituation:
+          nullable: true
+        onboardingComplete:
+          type: boolean
+          nullable: true
+        createdAt:
+          type: string
+          nullable: true
+      required: [id]
+
+    CreateProfileBody:
+      type: object
+      properties:
+        id:
+          type: string
+        fullName:
+          type: string
+        country:
+          type: string
+      required: [id]
+
+    UpdateProfileBody:
+      type: object
+      properties:
+        fullName:
+          type: string
+        country:
+          type: string
+        lifeSituation:
+          type: object
+        onboardingComplete:
+          type: boolean
+
+    Document:
+      type: object
+      properties:
+        id:
+          type: string
+        userId:
+          type: string
+          nullable: true
+        name:
+          type: string
+        type:
+          type: string
+          nullable: true
+        category:
+          type: string
+          nullable: true
+        expiryDate:
+          type: string
+          nullable: true
+        renewalDate:
+          type: string
+          nullable: true
+        noticePeriodDays:
+          type: integer
+          nullable: true
+        notes:
+          type: string
+          nullable: true
+        aiSummary:
+          type: string
+          nullable: true
+        aiFlags:
+          nullable: true
+        aiKeyTerms:
+          nullable: true
+        overallRisk:
+          type: string
+          nullable: true
+        fileUrl:
+          type: string
+          nullable: true
+        uploadedAt:
+          type: string
+          nullable: true
+        updatedAt:
+          type: string
+          nullable: true
+      required: [id, name]
+
+    CreateDocumentBody:
+      type: object
+      properties:
+        userId:
+          type: string
+        name:
+          type: string
+        type:
+          type: string
+        category:
+          type: string
+        expiryDate:
+          type: string
+        notes:
+          type: string
+      required: [userId, name]
+
+    UpdateDocumentBody:
+      type: object
+      properties:
+        name:
+          type: string
+        type:
+          type: string
+        category:
+          type: string
+        expiryDate:
+          type: string
+        notes:
+          type: string
+        aiSummary:
+          type: string
+        aiFlags:
+          type: object
+        aiKeyTerms:
+          type: object
+        overallRisk:
+          type: string
+
+    Contract:
+      type: object
+      properties:
+        id:
+          type: string
+        userId:
+          type: string
+          nullable: true
+        name:
+          type: string
+        aiSummary:
+          type: string
+          nullable: true
+        aiFlags:
+          nullable: true
+        aiKeyTerms:
+          nullable: true
+        overallRisk:
+          type: string
+          nullable: true
+        fileUrl:
+          type: string
+          nullable: true
+        analyzedAt:
+          type: string
+          nullable: true
+        updatedAt:
+          type: string
+          nullable: true
+      required: [id, name]
+
+    CreateContractBody:
+      type: object
+      properties:
+        userId:
+          type: string
+        name:
+          type: string
+        notes:
+          type: string
+      required: [userId, name]
+
+    HealthCheckup:
+      type: object
+      properties:
+        id:
+          type: string
+        userId:
+          type: string
+          nullable: true
+        checkupType:
+          type: string
+        lastVisitDate:
+          type: string
+          nullable: true
+        recommendedIntervalMonths:
+          type: integer
+          nullable: true
+        notes:
+          type: string
+          nullable: true
+        createdAt:
+          type: string
+          nullable: true
+        updatedAt:
+          type: string
+          nullable: true
+      required: [id, checkupType]
+
+    CreateHealthCheckupBody:
+      type: object
+      properties:
+        userId:
+          type: string
+        checkupType:
+          type: string
+        lastVisitDate:
+          type: string
+        recommendedIntervalMonths:
+          type: integer
+        notes:
+          type: string
+      required: [userId, checkupType]
+
+    UpdateHealthCheckupBody:
+      type: object
+      properties:
+        lastVisitDate:
+          type: string
+        recommendedIntervalMonths:
+          type: integer
+        notes:
+          type: string
+
+    Alert:
+      type: object
+      properties:
+        id:
+          type: string
+        userId:
+          type: string
+          nullable: true
+        relatedDocumentId:
+          type: string
+          nullable: true
+        relatedCheckupId:
+          type: string
+          nullable: true
+        alertType:
+          type: string
+          nullable: true
+        message:
+          type: string
+          nullable: true
+        isRead:
+          type: boolean
+          nullable: true
+        dueDate:
+          type: string
+          nullable: true
+        createdAt:
+          type: string
+          nullable: true
+      required: [id]
+
+    AnalyzeDocumentBody:
+      type: object
+      properties:
+        documentId:
+          type: string
+        text:
+          type: string
+        category:
+          type: string
+      required: [documentId, text]
+
+    AnalyzeContractBody:
+      type: object
+      properties:
+        contractId:
+          type: string
+        text:
+          type: string
+      required: [contractId, text]
+
+    DocumentAnalysis:
+      type: object
+      properties:
+        documentType:
+          type: string
+          nullable: true
+        plainSummary:
+          type: string
+          nullable: true
+        expiryDate:
+          type: string
+          nullable: true
+        renewalDate:
+          type: string
+          nullable: true
+        noticePeriodDays:
+          type: integer
+          nullable: true
+        keyTerms:
+          type: array
+          items:
+            type: object
+          nullable: true
+        flags:
+          type: array
+          items:
+            type: object
+          nullable: true
+        overallRisk:
+          type: string
+          nullable: true
+        riskExplanation:
+          type: string
+          nullable: true
+      required: []

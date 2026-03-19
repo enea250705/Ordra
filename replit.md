@@ -91,6 +91,21 @@ Generated Zod schemas from the OpenAPI spec (e.g. `HealthCheckResponse`). Used b
 
 Generated React Query hooks and fetch client from the OpenAPI spec (e.g. `useHealthCheck`, `healthCheck`).
 
+### `artifacts/mobile` (`@workspace/mobile`)
+
+Expo React Native app for Ordra — a personal life admin app. Built with Expo Router (file-based routing), React Query, and a dark theme.
+
+- **Auth**: Client-generated userId stored in AsyncStorage; profile created via POST /api/profiles
+- **Onboarding**: 3-step flow (name → life situation → health checkups)
+- **Screens**: Home (Life Score), Vault (documents), Contracts, Health, Settings
+- **Modals**: upload-document, analyze-contract, notifications, document/[id], contract/[id]
+- **AI**: Calls `/api/ai/analyze-document` and `/api/ai/analyze-contract` (GPT via Replit AI Integrations)
+- **Life Score**: docs 40% + health 35% + contracts 25%
+- Entry: `app/_layout.tsx`; tabs: `app/(tabs)/`
+- Colors: `constants/colors.ts` (dark theme: #0F0F1A bg, #6C63FF primary)
+- Hooks: `hooks/useOrdra.ts` (all data fetching + mutations + score calculation)
+- Context: `context/AuthContext.tsx` (user session)
+
 ### `scripts` (`@workspace/scripts`)
 
 Utility scripts package. Each script is a `.ts` file in `src/` with a corresponding npm script in `package.json`. Run scripts via `pnpm --filter @workspace/scripts run <script>`. Scripts can import any workspace package (e.g., `@workspace/db`) by adding it as a dependency in `scripts/package.json`.
